@@ -1,92 +1,133 @@
-<p align="center">
-  <img src="https://avatars0.githubusercontent.com/u/44036562?s=100&v=4"/> 
-</p>
+￼ 
 
-## Starter Workflows
+Starter Workflows
 
-These are the workflow files for helping people get started with GitHub Actions.  They're presented whenever you start to create a new GitHub Actions workflow.
+This repository contains starter workflow templates that help users get started with GitHub Actions. These templates are presented when you create a new GitHub Actions workflow from the Actions tab in a repository.
 
-**If you want to get started with GitHub Actions, you can use these starter workflows by clicking the "Actions" tab in the repository where you want to create a workflow.**
+￼ 
 
-<img src="https://d3vv6lp55qjaqc.cloudfront.net/items/353A3p3Y2x3c2t2N0c01/Image%202019-08-27%20at%203.25.07%20PM.png" max-width="75%"/>
+Contributions and Support
 
-### Note
+Thank you for your interest in this repository.
 
-Thank you for your interest in this GitHub repo, however, right now we are not taking contributions. 
+At this time, we are not accepting contributions. GitHub continues to focus its resources on strategic areas of GitHub Actions that help customers succeed and improve the developer experience.
 
-We continue to focus our resources on strategic areas that help our customers be successful while making developers' lives easier. While GitHub Actions remains a key part of this vision, we are allocating resources towards other areas of Actions and are not taking contributions to this repository at this time. The GitHub public roadmap is the best place to follow along for any updates on features we’re working on and what stage they’re in.
+The GitHub Public Roadmap is the recommended place to follow updates about GitHub Actions features and their development status.
 
-We are taking the following steps to better direct requests related to GitHub Actions, including:
+We are taking the following steps to direct requests appropriately:
 
-1. We will be directing questions and support requests to our [Community Discussions area](https://github.com/orgs/community/discussions/categories/actions)
+Questions and support requests
+Please use the GitHub Community Discussions — Actions.
 
-2. High Priority bugs can be reported through Community Discussions or you can report these to our support team https://support.github.com/contact/bug-report.
+High-priority bugs
+Report high-priority bugs through Community Discussions or contact GitHub Support using the bug report form.
 
-3. Security Issues should be handled as per our [security.md](security.md)
+Security issues
+Please follow the instructions in security.md.
 
-We will still provide security updates for this project and fix major breaking changes during this time.
+We will continue to provide security updates for this project and address major breaking changes when necessary.
 
-You are welcome to still raise bugs in this repo.
+You are still welcome to report bugs in this repository.
 
-### Directory structure
+Directory Structure
 
-* [agentic](agentic): solutions for Agentic starter workflows
-* [ci](ci): solutions for Continuous Integration workflows
-* [deployments](deployments): solutions for Deployment workflows
-* [automation](automation): solutions for automating workflows
-* [code-scanning](code-scanning): solutions for [Code Scanning](https://github.com/features/security)
-* [pages](pages): solutions for Pages workflows
-* [icons](icons): svg icons for the relevant template
+agentic — Starter workflows for agentic solutions
 
-Each workflow must be written in YAML and have a `.yml` extension. They also need a corresponding `.properties.json` file that contains extra metadata about the workflow (this is displayed in the GitHub.com UI).
+ci — Continuous integration workflows
 
-For example: `ci/django.yml` and `ci/properties/django.properties.json`.
+deployments — Deployment workflows
 
-### Valid properties
+automation — Workflow automation
 
-* `name`: the name shown in onboarding. This property is unique within the repository.
-* `description`: the description shown in onboarding
-* `iconName`: the icon name in the relevant folder, for example, `django` should have an icon `icons/django.svg`. Only SVG is supported at this time. Another option is to use [octicon](https://primer.style/octicons/). The format to use an octicon is `octicon <<icon name>>`. Example: `octicon person`
-* `creator`: creator of the template shown in onboarding. All the workflow templates from an author will have the same `creator` field.
-* `categories`: the categories that it will be shown under. Choose at least one category from the list [here](#categories). Further, choose the categories from the list of languages available [here](https://github.com/github/linguist/blob/master/lib/linguist/languages.yml) and the list of tech stacks available [here](https://github.com/github-starter-workflows/repo-analysis-partner/blob/main/tech_stacks.yml). When a user views the available templates, those templates that match the language and tech stacks will feature more prominently.
+code-scanning — Workflows for Code Scanning
 
-### Categories
-* Agentic
-* continuous-integration
-* deployment
-* testing
-* code-quality
-* code-review
-* dependency-management
-* monitoring
-* Automation
-* utilities
-* Pages
-* Hugo
+pages — GitHub Pages workflows
 
-### Variables
-These variables can be placed in the starter workflow and will be substituted as detailed below:
+icons — SVG icons used by workflow templates
 
-* `$default-branch`: will substitute the branch from the repository, for example `main` and `master`
-* `$protected-branches`: will substitute any protected branches from the repository
-* `$cron-daily`: will substitute a valid but random time within the day
+Each starter workflow must:
 
-## How to test templates before publishing
+Be written in YAML.
 
-### Disable template for public
-The template author adds a `labels` array in the template's `properties.json` file with a label `preview`. This will hide the template from users, unless user uses query parameter `preview=true` in the URL.
-Example `properties.json` file:
-```json
-{
-    "name": "Node.js",
-    "description": "Build and test a Node.js project with npm.",
-    "iconName": "nodejs",
-    "categories": ["Continuous integration", "JavaScript", "npm", "React", "Angular", "Vue"],
-    "labels": ["preview"]
-}
-```
+Use the .yml file extension.
 
-For viewing the templates with `preview` label, provide query parameter `preview=true` to the  `new workflow` page URL. Eg. `https://github.com/<owner>/<repo_name>/actions/new?preview=true`.
+Have a corresponding .properties.json metadata file.
 
-### Enable template for public
-Remove the `labels` array from `properties.json` file to publish the template to public
+For example:
+
+ci/django.yml ci/properties/django.properties.json 
+
+Workflow Metadata
+
+Each workflow's .properties.json file can contain the following properties:
+
+name — The name displayed during workflow onboarding. This must be unique within the repository.
+
+description — A description displayed during onboarding.
+
+iconName — The icon associated with the template. For example, a template named django can use icons/django.svg. SVG is currently supported. Octicons can also be used with the format octicon <icon-name>, such as octicon person.
+
+creator — The creator displayed during onboarding. Templates from the same author should use the same creator value.
+
+categories — Categories used to organize and surface templates. At least one supported category must be specified. Language and technology-stack categories can also be used to improve template discoverability.
+
+Categories
+
+Supported categories include:
+
+Agentic
+
+continuous-integration
+
+deployment
+
+testing
+
+code-quality
+
+code-review
+
+dependency-management
+
+monitoring
+
+Automation
+
+utilities
+
+Pages
+
+Hugo
+
+Variables
+
+The following variables can be used in starter workflows. They are substituted automatically when the template is processed:
+
+$default-branch — The repository's default branch, such as main or master.
+
+$protected-branches — Protected branches configured for the repository.
+
+$cron-daily — A valid, randomly selected time during the day for scheduled workflows.
+
+Testing Templates Before Publishing
+
+Disable a Template for Public Use
+
+To prevent a template from appearing publicly while it is being tested, add a labels array containing the preview label to its properties.json file.
+
+For example:
+
+{ "name": "Node.js", "description": "Build and test a Node.js project with npm.", "iconName": "nodejs", "categories": [ "Continuous integration", "JavaScript", "npm", "React", "Angular", "Vue" ], "labels": [ "preview" ] } 
+
+Templates marked with preview are hidden from normal users.
+
+To view preview templates, add preview=true to the New workflow page:
+
+https://github.com/<owner>/<repo_name>/actions/new?preview=true 
+
+Publish a Template
+
+When the template is ready for public use, remove the labels property containing preview from its properties.json file.
+
+The template will then be eligible to appear publicly in the starter workflow catalog.
+
